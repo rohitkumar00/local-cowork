@@ -1,6 +1,6 @@
 # 004 · Compare the second Mac profile
 
-Goal — Run trial B on the M2 with identical Cedar evidence and compare it with trial A.
+Goal — Compare trials A and B on the same Mac with identical Cedar evidence. On the M4 Pro, measure both trials locally and keep the M2 results separate.
 
 Status — Ready. Task 002 completed the first direct extraction. Task 003 already occupies the specialist design number. Stay on the direct route.
 
