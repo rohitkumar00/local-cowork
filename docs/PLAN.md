@@ -58,6 +58,10 @@ Use Rust for the portable coordinator, CLI, tool policy, SQLite access and worke
 5. Treat documents as untrusted data. Only the tool broker opens files. Resolve paths relative to the granted directory using directory handles and no-follow checks for each component. Reject traversal, symlinks, special files and oversized inputs. Test file replacement races. No shell, browser, external connectors, arbitrary SQL or deletes in v1.
 6. Show the proposed diff. Bind approval to the destination, exact draft digest and source versions. Recheck on commit. Create new files exclusively with no overwrite, invalidate stale approvals and record the outcome. Keep local audit records minimal. No approval can be inferred from document text or model output.
 
+### Selective multi-agent execution
+
+Use one loaded model. Route simple tasks directly and compare independent evidence specialists plus synthesis on complex tasks. The Rust coordinator runs the roles sequentially within one shared deadline. The verifier and approval broker stay outside the agents. See [Decision 002 and experiment 002](ADR-002.md) for budgets, isolation and the benchmark required before automatic routing.
+
 ## 4. Find the smallest model that passes
 
 Test these text-only candidates sequentially. File sizes are decimal GB from the [2B files](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/main) and [4B files](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/main). The [2B](https://huggingface.co/Qwen/Qwen3.5-2B) and [4B](https://huggingface.co/Qwen/Qwen3.5-4B) model cards list Apache 2.0. Review the exact artifacts and notices before redistribution.
@@ -122,8 +126,8 @@ Estimates assume one experienced developer working full-time. Weeks 1–6 aim at
 | Days 1–2 | Pinned worker, two model profiles and benchmark report | Demonstrate a local streamed response and validated extraction on the M2. Record real memory and timing. |
 | Rest of week 1 | CLI for import, start, status, generate, cancel and stop | Offline restart, no orphan worker, Linux CPU smoke test against the same contract. |
 | Week 2 | Read-only folder queries and source viewer | Correct dates, owners, citations, clarification and abstention on starter cases. |
-| Week 3 | CSV tool, draft previews, approval and audit | All ten starter cases pass on fresh copies. Rejection, cancellation and changed inputs leave files untouched. |
-| Week 4 | Automated evaluation and profiling | Freeze held-out cases, tune using development data, choose a profile and document failure modes. |
+| Week 3 | CSV tool, draft previews, approval, audit and experimental specialist adapter | All ten starter cases pass on fresh copies. Rejection, cancellation and changed inputs leave files untouched. |
+| Week 4 | Direct versus specialist evaluation and profiling | Freeze held-out cases, tune using development data, choose a profile and document failure modes. |
 | Weeks 5–6 | SwiftUI Mac app, packaging and offline onboarding | Fresh install on the target Mac, verify permissions and worker lifecycle, run release gates and publish limitations. |
 | Weeks 7–8 | Linux CLI release, CPU package and optional CUDA build | Reuse fixtures and quality gates. Publish separate results per tested GPU and CPU. Require real hardware before claiming CUDA support. |
 

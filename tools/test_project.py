@@ -10,6 +10,7 @@ import handoff
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals"))
 import retrieval
+import decomposition
 
 
 class ProjectTests(unittest.TestCase):
@@ -49,6 +50,13 @@ class ProjectTests(unittest.TestCase):
         scores = retrieval.evaluate(True)
         self.assertGreaterEqual(len(scores), 7)
         self.assertTrue(all(score == 1 for score in scores.values()))
+
+    def test_split_search(self):
+        self.assertEqual(decomposition.merge(["a", "b"], ["a", "c", "d"], 3), ["a", "b", "c"])
+        self.assertEqual(decomposition.merge([], ["a", "b"], 1), ["a"])
+        pairs = list(decomposition.compare())
+        self.assertEqual(len(pairs), 10)
+        self.assertTrue(all(0 <= value <= 1 for pair in pairs for value in pair))
 
     def test_empty_query(self):
         db = retrieval.build(False)

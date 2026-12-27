@@ -1,6 +1,8 @@
 //! Token admission for a single model slot. Counts come from the model tokenizer.
 #![forbid(unsafe_code)]
 
+pub mod agents;
+
 pub const CONTEXT: usize = 4096;
 pub const OUTPUT: usize = 768;
 pub const MAX_EVIDENCE: usize = 2048;
