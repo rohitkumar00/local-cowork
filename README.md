@@ -6,6 +6,8 @@ A local folder assistant for Apple silicon, with Linux as the second target. The
 
 ## Resume work
 
+**On a new Mac**, start with [Apple silicon setup in IntelliJ IDEA](docs/MAC-SETUP.md). All project documentation lives in Markdown in this repository.
+
 Open this directory as the project root in a new session. Ask the agent to **read AGENTS.md and resume the current handoff**. The pointer in [handoffs/CURRENT](handoffs/CURRENT) selects one small file. To inspect it locally, run `python3 tools/handoff.py`. No previous chat is required.
 
 **When to switch** — Start a new chat after a completed task or before an unrelated one. If the context meter is visible, checkpoint around 70% used and switch near 80% at a safe stopping point. If context is tight mid-task, refresh the same handoff first. See [session rules](AGENTS.md).
@@ -75,6 +77,7 @@ Inspect the printed `runs/<UTC>/profile.json` path and the adjacent server log. 
 ## Project documents
 
 - [Approved engineering plan](docs/PLAN.md) covers the architecture, experiments, roadmap and release criteria.
-- [Runtime decision](docs/ADR-001.md) explains Rust, llama.cpp and documentation boundaries.
+- [Runtime decision](docs/ADR-001.md) explains Rust, llama.cpp and which data stays local.
 - [Selective multi-agent design and experiment 002](docs/ADR-002.md) describes the direct route, specialist roles and promotion criteria.
+- [Retrieval experiment](docs/EXPERIMENT-001.md) and [M2 runtime baseline](handoffs/002-runtime-baseline.md) record the first measurements.
 - [Session guidelines](AGENTS.md) explain how to close one task and prepare the next.
