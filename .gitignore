@@ -1,0 +1,12 @@
+/target/
+/models/
+/runs/
+*.gguf
+*.safetensors
+*.sqlite*
+*.db
+*.log
+.env*
+__pycache__/
+.venv/
+.DS_Store

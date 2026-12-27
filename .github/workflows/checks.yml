@@ -1,0 +1,18 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --check
+      - run: cargo clippy --offline --all-targets -- -D warnings
+      - run: cargo test --offline
+      - run: cargo run --offline -- budget 1280 1200 900 600
+      - run: python3 -m unittest discover -s tools -v
+      - run: python3 evals/retrieval.py
